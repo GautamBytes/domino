@@ -2,7 +2,7 @@
 
 An operations simulator. Choose a business, break its workflow and compare two ways to finish the same shift.
 
-[Open DOMINO](https://domino-holiday-lab.netlify.app/) · [Watch the 30-second tour](https://domino-holiday-lab.netlify.app/?tour=1) · [GitHub Repository](https://github.com/GautamBytes/domino)
+[Open DOMINO](https://domino-holiday-lab.netlify.app/) · [Watch the 30-second tour](https://domino-holiday-lab.netlify.app/?tour=1) · [Watch the 3:54 narrated demo](https://drive.google.com/file/d/1Ju2CKBvv8k952GHMYteCigsMm7aBUyfT/view?usp=sharing) · [GitHub Repository](https://github.com/GautamBytes/domino)
 
 The tour follows the actual simulated shift. Scrub across six chapters, pause or take over the drill. A completed improvement unlocks a personalized PNG certificate. Certificate names stay in the browser. Projections, mismatched comparisons and tied dispatch counts do not receive an award.
 

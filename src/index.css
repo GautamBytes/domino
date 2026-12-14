@@ -1,0 +1,137 @@
+@import 'tailwindcss';
+
+:root {
+  --bg-parchment: #f4eee1;
+  --surface-card: #fcf9f2;
+  --surface-muted: #ede4d3;
+  --ink-primary: #172126;
+  --ink-secondary: #4c5b64;
+  --accent-crimson: #c63f2c;
+  --accent-pine: #1e6b52;
+  --accent-amber: #c68122;
+  --border-warm: #ddd1bc;
+}
+
+body {
+  font-family:
+    'Plus Jakarta Sans',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  background-color: var(--bg-parchment);
+  color: var(--ink-primary);
+}
+
+.font-editorial {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.95;
+  }
+  70% {
+    transform: scale(1.24);
+    opacity: 0.14;
+  }
+  100% {
+    transform: scale(0.92);
+    opacity: 0.95;
+  }
+}
+
+@keyframes forkSplitLeft {
+  0% {
+    opacity: 0.25;
+    transform: translateX(18px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes forkSplitRight {
+  0% {
+    opacity: 0.25;
+    transform: translateX(-18px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes beaconBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.parcel-selected-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseRing 1.3s ease-in-out infinite;
+}
+
+.fork-split-left {
+  animation: forkSplitLeft 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fork-split-right {
+  animation: forkSplitRight 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.beacon-blink {
+  animation: beaconBlink 0.95s ease-in-out infinite;
+}
+
+.parcel-path-flow {
+  animation: dashFlow 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parcel-selected-ring,
+  .fork-split-left,
+  .fork-split-right,
+  .beacon-blink,
+  .parcel-path-flow {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #domino-printable-report,
+  #domino-printable-report * {
+    visibility: visible;
+  }
+  #domino-printable-report {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: white;
+    color: black;
+    padding: 24px;
+  }
+}

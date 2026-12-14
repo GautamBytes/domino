@@ -1,0 +1,12 @@
+node_modules
+dist
+.netlify
+.domino-v5-local-db.json
+playwright-report
+test-results
+.domino-v5-test-*.json
+.device/
+tsconfig.tsbuildinfo
+.env
+.env.*
+.DS_Store

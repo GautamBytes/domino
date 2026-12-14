@@ -1,0 +1,226 @@
+button.recovery-trigger,
+.dispatch-ticket .receipt-actions button.recovery-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 750;
+  border-radius: 9px;
+  padding: 10px 13px;
+  background: #ffe1a2;
+  color: #573007;
+  border: 1px solid #ffd27d;
+}
+button.recovery-trigger:hover,
+.dispatch-ticket .receipt-actions button.recovery-trigger:hover {
+  background: #fff3d5;
+  color: #402308;
+}
+.recovery-card {
+  color: #102842;
+  background: #fff;
+  margin: auto;
+  border: 0;
+  width: min(95vw, 780px);
+  max-width: 95vw;
+  max-height: 96dvh;
+  padding: 0;
+  border-radius: 19px;
+  box-shadow: 0 15px 88px #04254164;
+  font-family: 'DM Sans Variable', sans-serif;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.recovery-card::backdrop {
+  background: #071934c7;
+  backdrop-filter: blur(6px);
+}
+.recovery-card :is(header, footer, button) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.recovery-card header {
+  color: white;
+  background: #112b46;
+  padding: 12px 20px;
+}
+.recovery-card h2 {
+  font:
+    700 19px 'Space Grotesk Variable',
+    sans-serif;
+  letter-spacing: -0.4px;
+}
+.recovery-card header button {
+  margin-left: auto;
+  border-radius: 50%;
+  background: #284561;
+  padding: 8px;
+}
+.recovery-card header button:hover {
+  background: #3a5b78;
+}
+.recovery-preview {
+  padding: 20px;
+  background:
+    radial-gradient(#a6c2d467 0.7px, transparent 0.8px) 0 0 / 12px 12px,
+    #e5eff4;
+}
+.recovery-preview canvas {
+  margin: auto;
+  width: min(100%, 88dvh);
+  height: auto;
+  box-shadow: 0 6px 16px #06314a2b;
+  display: block;
+}
+.recovery-card footer {
+  padding: 14px 20px 6px;
+  align-items: end;
+  gap: 16px;
+}
+.recovery-card footer label {
+  font-size: 13px;
+  font-weight: 700;
+  flex: 1;
+}
+.recovery-card input {
+  display: block;
+  margin-top: 4px;
+  border: 1px solid #c0cfda;
+  border-radius: 9px;
+  padding: 0 10px;
+  height: 42px;
+  width: 100%;
+  font-weight: 500;
+  font-size: 16px;
+}
+.recovery-card footer button {
+  background: #006c63;
+  color: white;
+  padding: 0 17px;
+  border-radius: 9px;
+  height: 42px;
+  font-size: 14px;
+  font-weight: 700;
+  justify-content: center;
+}
+.recovery-card footer button:hover {
+  background: #00524a;
+}
+.recovery-card p {
+  font-size: 12px;
+  color: #506679;
+  padding: 0 20px 16px;
+}
+.recovery-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+.recovery-burst i {
+  position: absolute;
+  top: -20px;
+  border-radius: 2px;
+  width: 6px;
+  height: 11px;
+  opacity: 0;
+}
+.recovery-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border: 1px solid #ffd58d;
+  font:
+    750 11px 'DM Sans Variable',
+    sans-serif;
+  letter-spacing: 0.04em;
+  color: #ffe4b4;
+  background: #6a4b2157;
+  border-radius: 4px;
+  transform: rotate(-3deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .recovery-burst i {
+    animation: paper-fall linear both;
+  }
+  .recovery-burst i:nth-child(even) {
+    animation-name: paper-drift;
+  }
+  .recovery-stamp {
+    animation: recovery-stamp-in 0.6s 0.24s cubic-bezier(0.2, 0.85, 0.3, 1.2) both;
+  }
+  .recovery-preview canvas {
+    animation: recovery-paper-in 0.38s cubic-bezier(0.15, 0.71, 0.3, 1) both;
+  }
+}
+@keyframes paper-fall {
+  0% {
+    opacity: 0.96;
+    transform: translate(-22px, 0) rotate(10deg);
+  }
+  48% {
+    opacity: 0.85;
+    transform: translate(28px, 99px) rotate(216deg) scaleX(0.64);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-16px, 270px) rotate(413deg);
+  }
+}
+@keyframes paper-drift {
+  0% {
+    opacity: 0.96;
+    transform: translate(20px, 0) rotate(60deg);
+  }
+  48% {
+    opacity: 0.85;
+    transform: translate(-24px, 120px) rotate(-123deg) scaleY(0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(14px, 290px) rotate(-337deg);
+  }
+}
+@keyframes recovery-stamp-in {
+  0% {
+    opacity: 0;
+    transform: rotate(-19deg) scale(1.85);
+  }
+  70% {
+    opacity: 1;
+    transform: rotate(-3deg) scale(0.9);
+  }
+}
+@keyframes recovery-paper-in {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.97);
+  }
+}
+@media (max-width: 540px) {
+  .recovery-card header {
+    padding: 12px;
+  }
+  .recovery-card h2 {
+    font-size: 17px;
+  }
+  .recovery-preview {
+    padding: 9px;
+  }
+  .recovery-card footer {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding: 12px 14px 7px;
+    gap: 10px;
+  }
+  .recovery-card p {
+    padding: 0 14px 14px;
+  }
+  .dispatch-ticket .receipt-head {
+    flex-wrap: wrap;
+  }
+}

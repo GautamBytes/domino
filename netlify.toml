@@ -1,0 +1,38 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["pg-native"]
+
+[dev]
+  command = "npm run dev"
+  targetPort = 5175
+  autoLaunch = false
+
+[[redirects]]
+  from = "/api/comparisons"
+  to = "/.netlify/functions/comparisons"
+  status = 200
+
+[[redirects]]
+  from = "/api/comparisons/:id"
+  to = "/.netlify/functions/comparisons?id=:id"
+  status = 200
+
+[[redirects]]
+  from = "/api/scenario-ai"
+  to = "/.netlify/functions/scenario-ai"
+  status = 200
+
+[[redirects]]
+  from = "/api/advise"
+  to = "/.netlify/functions/advise"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
